@@ -1,0 +1,68 @@
+/* @MX:NOTE 모션은 상태를 설명하는 보조 수단이며 감축 모드에서도 같은 최종 정보를 유지한다. */
+.function-box,
+.cargo,
+.drop-zone,
+.mail-token,
+.live-status {
+  transition:
+    border-color var(--duration-select) ease,
+    background-color var(--duration-select) ease,
+    opacity var(--duration-select) ease;
+}
+
+#app[data-motion="move"] .function-box.is-arrived {
+  animation: arrive var(--duration-move) var(--easing-move);
+}
+
+#app[data-motion="route"] .mail-token {
+  animation: deliver var(--duration-route) var(--easing-move);
+}
+
+#app[data-motion="feedback"] .live-status {
+  animation: confirm var(--duration-select) ease;
+}
+
+@keyframes arrive {
+  from {
+    opacity: var(--opacity-soft);
+    transform: translateX(calc(var(--space-8) * -1));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(var(--space-0));
+  }
+}
+
+@keyframes deliver {
+  from {
+    opacity: var(--opacity-soft);
+    transform: translateX(calc(var(--space-16) * -1));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(var(--space-0));
+  }
+}
+
+@keyframes confirm {
+  from {
+    border-inline-start-width: var(--line-thin);
+  }
+
+  to {
+    border-inline-start-width: var(--line-bold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation-duration: var(--duration-instant);
+    animation-iteration-count: 1;
+    transition-duration: var(--duration-instant);
+  }
+}

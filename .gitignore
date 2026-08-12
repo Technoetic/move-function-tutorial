@@ -1,0 +1,33 @@
+# Dependencies and package-manager caches
+**/node_modules/
+.npm-cache/
+
+# Generated build and test output
+dist/
+test-results/
+playwright-report/
+coverage/
+**/.vite/
+*.log
+
+# Local secrets and certificates
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local agent, harness, and knowledge-base data
+.agents/
+.claude/
+.codex/
+.mcp.json
+AGENTS.md
+CLAUDE.md
+step_archive/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

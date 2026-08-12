@@ -1,0 +1,175 @@
+/* @MX:NOTE Editorial Split Stage는 상태를 바꾸지 않고 grid만 2열→단일 열로 재배치한다. */
+#app {
+  min-height: 100vh;
+}
+
+.site-header,
+main,
+footer {
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: var(--header-min);
+  display: grid;
+  grid-template-columns:
+    minmax(var(--column-side-min), 1fr) minmax(var(--column-main-min), 2fr)
+    minmax(var(--column-side-min), 1fr);
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-8);
+  border-block-end: var(--line-base) solid var(--color-ink);
+}
+
+main {
+  padding: var(--space-16) var(--space-8) var(--space-8);
+}
+
+.mission-intro {
+  display: grid;
+  grid-template-columns: minmax(var(--column-house-min), 1fr) minmax(
+      var(--column-house-min),
+      var(--copy-max)
+    );
+  align-items: end;
+  gap: var(--space-16);
+  margin-block-end: var(--space-8);
+  padding-block-end: var(--space-8);
+  border-block-end: var(--line-thin) solid var(--color-line);
+}
+
+.stage-shell {
+  display: grid;
+  grid-template-columns: minmax(var(--space-0), 2fr) minmax(var(--dock-min), var(--dock-width));
+  align-items: start;
+  gap: var(--space-8);
+}
+
+.stage-shell.is-wide-scene {
+  grid-template-columns: minmax(var(--space-0), 1fr) minmax(var(--dock-min), var(--dock-width));
+}
+
+.board {
+  min-width: var(--space-0);
+}
+
+.action-dock {
+  position: sticky;
+  z-index: var(--layer-sticky);
+  inset-block-start: var(--space-24);
+}
+
+.houses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--lane-width) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.mobile-house-tabs,
+.mini-map {
+  display: none;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border-block-start: var(--line-base) solid var(--color-ink);
+  color: var(--color-ink-soft);
+  font-size: var(--font-size-sm);
+}
+
+@media (width <= 1119px) {
+  .site-header {
+    grid-template-columns: 1fr 2fr;
+    padding-inline: var(--space-6);
+  }
+
+  .header-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+
+  main {
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .stage-shell,
+  .stage-shell.is-wide-scene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .action-dock {
+    position: static;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-4) var(--space-8);
+  }
+
+  .houses {
+    grid-template-columns: minmax(0, 1fr) var(--lane-tablet-width) minmax(0, 1fr);
+  }
+}
+
+@media (width <= 720px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .mission-progress,
+  .header-actions {
+    grid-column: 1 / -1;
+  }
+
+  .header-actions {
+    justify-content: space-between;
+  }
+
+  main {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .mission-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .action-dock {
+    display: block;
+  }
+
+  .mobile-house-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    margin-block-end: var(--space-2);
+  }
+
+  .mini-map {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-2);
+    border: var(--line-thin) solid var(--color-line);
+    background: var(--color-paper-deep);
+    font-size: var(--font-size-sm);
+  }
+
+  .houses {
+    display: block;
+  }
+
+  .house[data-active="false"],
+  .connection-lane {
+    display: none;
+  }
+
+  footer {
+    flex-direction: column;
+    padding: var(--space-6) var(--space-4);
+  }
+}

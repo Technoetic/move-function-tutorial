@@ -1,0 +1,36 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/main.js",
+    "vite.config.js",
+    "playwright.config.js",
+    "tests/**/*.js"
+  ],
+  "project": [
+    "src/**/*.js",
+    "vite.config.js",
+    "playwright.config.js",
+    "tests/**/*.js"
+  ],
+  "ignore": [
+    "step_archive/**",
+    ".claude/**"
+  ],
+  "ignoreDependencies": [
+    "@axe-core/playwright",
+    "@biomejs/biome",
+    "@lhci/cli",
+    "@playwright/test",
+    "@vitest/coverage-v8",
+    "c8",
+    "jscpd",
+    "madge",
+    "playwright",
+    "rollup-plugin-visualizer",
+    "stylelint",
+    "stylelint-config-standard",
+    "vite",
+    "vitest",
+    "wget-improved"
+  ]
+}
