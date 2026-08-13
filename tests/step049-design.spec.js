@@ -28,6 +28,20 @@ const classifyDependencies = async (page) => {
   }
 };
 
+const expectConnectionLabelInsideLane = async (page, viewport) => {
+  if (viewport.width <= 720) return;
+
+  const lane = page.locator('.connection-lane');
+  const label = lane.locator('strong');
+  const [laneBox, labelBox] = await Promise.all([lane.boundingBox(), label.boundingBox()]);
+
+  expect(laneBox).not.toBeNull();
+  expect(labelBox).not.toBeNull();
+  expect(labelBox.x).toBeGreaterThanOrEqual(laneBox.x);
+  expect(labelBox.x + labelBox.width).toBeLessThanOrEqual(laneBox.x + laneBox.width);
+  expect(laneBox.y + laneBox.height - (labelBox.y + labelBox.height)).toBeCloseTo(8, 0);
+};
+
 // @MX:NOTE 세 반응형 구조에서 같은 다섯 정보 밀도 상태를 교차 비교한다.
 for (const viewport of viewports) {
   test(`${viewport.name} 주요 디자인 상태`, async ({ page }) => {
@@ -42,6 +56,7 @@ for (const viewport of viewports) {
     await page.evaluate(() => localStorage.clear());
     await page.reload();
 
+    await expectConnectionLabelInsideLane(page, viewport);
     await capture(page, viewport, 'mission1');
     await page.getByRole('button', { name: '연결 수 세어 보기' }).click();
     await page.getByRole('button', { name: '다음 미션' }).click();

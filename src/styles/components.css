@@ -322,7 +322,7 @@ button.function-box {
 
 .connection-lane strong {
   position: absolute;
-  inset-block-end: var(--space-2);
+  inset-inline-end: var(--space-2);
   width: 100%;
   color: var(--color-ink-soft);
   font-size: var(--font-size-xs);
